@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  web:
+    image: nginx:alpine
+    container_name: web_service
+    ports:
+      - "8085:80"
+    depends_on:
+      - flask
+    networks:
+      - appnet
+    restart: always
+
+  flask:
+    build: ./flask-app
+    container_name: flask_service
+    ports:
+      - "5000:5000"
+    depends_on:
+      - db
+    networks:
+      - appnet
+    restart: always
+
+  db:
+    image: mysql:5.7
+    container_name: db_service
+    environment:
+      MYSQL_DATABASE: myapp
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: password123
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - appnet
+    restart: always
+
+networks:
+  appnet:
+    driver: bridge
+
+volumes:
+  db_data:
+

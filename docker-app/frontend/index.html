@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Multi-App</title>
+</head>
+<body>
+    <h1>Welcome to Docker App!</h1>
+    <p>Backend API: <span id="api"></span></p>
+
+    <script>
+      fetch("http://backend:5000/api")
+      .then(res => res.text())
+      .then(data => document.getElementById("api").innerText = data)
+      .catch(err => console.error(err));
+    </script>
+</body>
+</html>
